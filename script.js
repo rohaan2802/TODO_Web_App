@@ -231,6 +231,7 @@ const categoryInput = document.querySelector('#category-input');
 const recurrenceInput = document.querySelector('#recurrence-input');
 const reminderInput = document.querySelector('#reminder-input');
 const scheduleControl = document.querySelector('.schedule-control');
+const scheduleDisplay = document.querySelector('.schedule-display');
 const priorityInput = document.querySelector('#priority-input');
 const todoList = document.querySelector('#todo-list');
 const taskCounter = document.querySelector('#taskCounter');
@@ -1408,19 +1409,26 @@ todoForm.addEventListener('submit', (event) => {
   categoryInput.value = 'personal';
   recurrenceInput.value = 'none';
   reminderInput.value = '';
-  syncSchedulePlaceholder();
+  syncScheduleDisplay();
   priorityInput.value = 'medium';
   todoInput.focus();
 });
 
-function syncSchedulePlaceholder() {
-  scheduleControl?.classList.toggle('is-empty', !reminderInput.value);
+function syncScheduleDisplay() {
+  const value = reminderInput.value;
+  scheduleControl?.classList.toggle('is-empty', !value);
+  const selectedDate = value ? new Date(value) : null;
+  scheduleDisplay.textContent = selectedDate && !Number.isNaN(selectedDate.getTime())
+    ? new Intl.DateTimeFormat('en-US', {
+        year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
+      }).format(selectedDate)
+    : 'Select date & time';
 }
 
-reminderInput.addEventListener('input', syncSchedulePlaceholder);
-reminderInput.addEventListener('change', syncSchedulePlaceholder);
-window.addEventListener('pageshow', syncSchedulePlaceholder);
-syncSchedulePlaceholder();
+reminderInput.addEventListener('input', syncScheduleDisplay);
+reminderInput.addEventListener('change', syncScheduleDisplay);
+window.addEventListener('pageshow', syncScheduleDisplay);
+syncScheduleDisplay();
 
 clearCompletedBtn.addEventListener('click', clearCompleted);
 

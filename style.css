@@ -888,7 +888,7 @@ h1 {
   opacity: 0;
 }
 
-.schedule-placeholder {
+.schedule-display {
   position: absolute;
   inset: 1px 36px 1px 1px;
   display: none;
@@ -902,8 +902,12 @@ h1 {
   pointer-events: none;
 }
 
-.schedule-control.is-empty:not(:focus-within) .schedule-placeholder {
+.schedule-control.is-empty:not(:focus-within) .schedule-display {
   display: flex;
+}
+
+.schedule-control:not(.is-empty) .schedule-display {
+  color: var(--text);
 }
 
 .schedule-calendar-icon {
@@ -1710,6 +1714,34 @@ h1 {
 }
 
 @media (max-width: 560px) {
+  .schedule-control {
+    min-height: 52px;
+    border: 1px solid var(--input-border);
+    border-radius: 14px;
+    background: var(--input-bg);
+  }
+
+  .schedule-control:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+  }
+
+  .schedule-control #reminder-input {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    height: 100%;
+    opacity: 0;
+  }
+
+  .schedule-control .schedule-display {
+    display: flex;
+  }
+
+  .schedule-control .schedule-calendar-icon {
+    z-index: 1;
+  }
+
   html,
   body {
     /* Fixed gradients can leave a blank strip during fast mobile scrolling. */
