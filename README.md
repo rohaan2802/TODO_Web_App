@@ -1,114 +1,73 @@
+<div align="center">
+
 # Advanced Responsive To-Do App
 
-A polished, recruiter-friendly productivity dashboard built as a front-end web app. It combines task management, focus mode, analytics, drag-and-drop workflow, recurring tasks, reminders, confirmation safeguards, and smart productivity insights in one responsive interface.
+**A browser-based productivity dashboard with task planning, focus mode, analytics, recurring work, reminders, and portable JSON/CSV backups.**
 
-## LIVE DEMO
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-5B46B1?style=for-the-badge&logo=githubpages&logoColor=white)](https://rohaan2802.github.io/TODO_Web_App/)
+[![HTML5](https://img.shields.io/badge/HTML5-Semantic-E34F26?style=for-the-badge&logo=html5&logoColor=white)](index.html)
+[![CSS3](https://img.shields.io/badge/CSS3-Responsive-1572B6?style=for-the-badge&logo=css3&logoColor=white)](style.css)
+[![JavaScript](https://img.shields.io/badge/JavaScript-Interactive-F7DF1E?style=for-the-badge&logo=javascript&logoColor=000000)](script.js)
+[![Local Storage](https://img.shields.io/badge/Data-Local%20Storage-176958?style=for-the-badge&logo=googlechrome&logoColor=white)](script.js)
+[![Case Study](https://img.shields.io/badge/Docs-Case%20Study-2088FF?style=for-the-badge&logo=readthedocs&logoColor=white)](CASE_STUDY.md)
 
-https://rohaan2802.github.io/TODO_Web_App/
+</div>
 
-## Feature screenshots
+---
 
-Below are **15 tightly cropped screenshots** - each shows only the UI for that heading (no full-page chrome, side margins, or empty background).
+## Live Links
 
-### 1. Dashboard overview
+| What | Link |
+|------|------|
+| Live Demo | [https://rohaan2802.github.io/TODO_Web_App/](https://rohaan2802.github.io/TODO_Web_App/) |
+| Repository | [https://github.com/rohaan2802/TODO_Web_App](https://github.com/rohaan2802/TODO_Web_App) |
+| Project Case Study | [https://github.com/rohaan2802/TODO_Web_App/blob/main/CASE_STUDY.md](https://github.com/rohaan2802/TODO_Web_App/blob/main/CASE_STUDY.md) |
 
-Full productivity workspace: top bar, metrics, insights, analytics, task composer, filters, board, and task list in one view.
+---
 
-![Dashboard overview](docs/screenshots/01-dashboard-overview.png)
+## Table of Contents
 
-### 2. Summary metrics
-
-Live counters for **Total**, **Completed**, and **Remaining** tasks so progress is visible at a glance.
-
-![Summary metrics](docs/screenshots/02-summary-metrics.png)
-
-### 3. Smart insights
-
-Auto-updated insight cards for focus score, high-priority load, due-today pressure, and weekly completions.
-
-![Smart insights](docs/screenshots/03-smart-insights.png)
-
-### 4. Productivity overview
-
-Goal completion progress bar plus category breakdown (work / personal / study) for workload balance.
-
-![Productivity overview](docs/screenshots/04-productivity-overview.png)
-
-### 5. Add task form
-
-Create tasks with a title, category, recurrence, one optional due date and time, and priority. The selected time also schedules an in-tab reminder.
-
-![Add task form](docs/screenshots/05-add-task-form.png)
-
-### 6. Quick shortcuts
-
-One-click pills for frequent workflows (deep work, follow-up, review, workout) without retyping.
-
-![Quick shortcuts](docs/screenshots/06-quick-shortcuts.png)
-
-### 7. Focus mode
-
-Focus mode hides clutter and keeps only today's active priorities visible.
-
-![Focus mode](docs/screenshots/07-focus-mode.png)
-
-### 8. Search and sort
-
-Keyword search plus sorting by newest, oldest, priority, or due soon.
-
-![Search and sort](docs/screenshots/08-search-sort.png)
-
-### 9. Filters (high priority)
-
-Global tabs for All / Active / Completed / High priority to slice the backlog instantly.
-
-![High priority filter](docs/screenshots/09-filters-high-priority.png)
-
-### 10. Progress board
-
-Kanban-style board with **Backlog -> In Progress -> Done**. **Backlog** = not started / queued. **In Progress** = currently being worked. **Done** = finished. Drag cards between columns to move work.
-
-![Progress board](docs/screenshots/10-progress-board.png)
-
-### 11. Task list details
-
-Rich task cards with priority badges, categories, due dates, recurrence labels, reminders, and nested subtasks.
-
-![Task list details](docs/screenshots/11-task-list-details.png)
-
-### 12. Recurring due-date roll-forward
-
-Only tasks marked **Daily / Weekly / Monthly** do this. Checking the box does **not** permanently complete them - the **due date extends** to the next cycle and the task stays active. **Once** tasks complete normally with no date change.
-
-![Recurring date extend](docs/screenshots/12-recurring-date-extend.png)
-
-### 13. Delete confirmation
-
-Delete asks for permission first with **OK / Cancel** so accidental removals are blocked.
-
-![Delete confirmation](docs/screenshots/13-delete-confirmation.png)
-
-### 14. Edit confirmation
-
-Edit also asks for confirmation before entering edit mode and again before saving changes.
-
-![Edit confirmation](docs/screenshots/14-edit-confirmation.png)
-
-### 15. Mobile responsive layout
-
-Phone-width layout keeps metrics and the labelled task composer readable without sideways scrolling; the board and task actions remain usable below.
-
-![Mobile responsive](docs/screenshots/15-mobile-responsive.png)
+1. [Live Links](#live-links)
+2. [Overview](#overview)
+3. [What's Inside](#whats-inside)
+4. [Why This Project Stands Out](#why-this-project-stands-out)
+5. [Features in Depth](#features-in-depth)
+6. [Seeded Demo Tasks](#seeded-demo-tasks)
+7. [Tech Stack](#tech-stack)
+8. [Project Structure](#project-structure)
+9. [Local Setup](#local-setup)
+10. [Deployment](#deployment)
+11. [Verification](#verification)
+12. [Screenshots](#screenshots)
+13. [Future Enhancements](#future-enhancements)
+14. [Author](#author)
+15. [License](#license)
 
 ---
 
 ## Overview
 
-This project is designed to feel like a professional portfolio piece while staying lightweight and easy to run. It is a single-page app with local browser persistence, no backend dependency, and no authentication required.
+This is a single-page task dashboard built with HTML, CSS, and vanilla JavaScript. It runs in a browser without an account or backend. A seeded workspace gives visitors 15 sample tasks so the board, analytics, filters, and recurring-task behavior can be explored immediately.
 
-The goal is to make it feel premium, usable on any device, and strong enough to showcase front-end design, UX thinking, and interactive product behavior in a portfolio or interview demo.
+- **Inputs:** task title, category, priority, optional due date and time, recurrence, status, and subtasks.
+- **Methods:** browser-side task state, filtering and sorting, drag-and-drop status changes, recurrence roll-forward, and in-tab reminder checks.
+- **Saved outputs:** tasks in browser `localStorage` (`todoAppTasks_v3`), with JSON or CSV export for backups and import for restoration.
 
-## Why this project stands out
+---
+
+## What's Inside
+
+| Part | Files | Purpose |
+|------|-------|---------|
+| Application | [index.html](index.html), [style.css](style.css), [script.js](script.js) | Interface, responsive styling, task state, analytics, and interactions |
+| Case study | [CASE_STUDY.md](CASE_STUDY.md) | Design decisions, task lifecycle, demo path, and honest project boundaries |
+| Demo entry | [live-demo.html](live-demo.html) | Redirects visitors to the application page |
+| Visual evidence | [docs/screenshots/](docs/screenshots/) | 15 captures of app features and mobile layout |
+| Deployment | [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml) | Publishes the static site to GitHub Pages |
+
+---
+
+## Why This Project Stands Out
 
 - Clean, modern UI inspired by productivity dashboards
 - Fully responsive across mobile, tablet, and desktop
@@ -124,7 +83,9 @@ The goal is to make it feel premium, usable on any device, and strong enough to 
 - Confirmation dialogs before destructive or edit actions
 - Seeded demo workspace with 15 sample tasks covering every feature
 
-## Features (deep dive)
+---
+
+## Features in Depth
 
 ### Productivity dashboard
 
@@ -334,7 +295,9 @@ There is **no server database**. Everything stays in **your browser**.
 - Workspace name field for personalizing the demo identity
 - "Demo Sync" saves workspace metadata locally (no cloud account required)
 
-## Seeded demo tasks
+---
+
+## Seeded Demo Tasks
 
 On first load (or after storage key upgrade), the app seeds **15 tasks**, including:
 
@@ -348,7 +311,9 @@ On first load (or after storage key upgrade), the app seeds **15 tasks**, includ
 
 This makes screenshots, demos, and recruiter walkthroughs useful immediately.
 
-## Tech stack
+---
+
+## Tech Stack
 
 - HTML5
 - CSS3
@@ -357,7 +322,9 @@ This makes screenshots, demos, and recruiter walkthroughs useful immediately.
 - GitHub Pages for deployment
 - GitHub Actions for automated static site deployment
 
-## Project structure
+---
+
+## Project Structure
 
 ```text
 .
@@ -365,6 +332,7 @@ This makes screenshots, demos, and recruiter walkthroughs useful immediately.
 ├── style.css                  # Responsive styling + confirmation dialog
 ├── script.js                  # State, analytics, recurrence, confirms, storage
 ├── live-demo.html             # Pages entry helper
+├── CASE_STUDY.md              # Architecture, design decisions, and demo path
 ├── README.md                  # Documentation + feature screenshots
 ├── docs/screenshots/          # 15 feature screenshots
 ├── .gitignore
@@ -372,7 +340,9 @@ This makes screenshots, demos, and recruiter walkthroughs useful immediately.
     └── deploy-pages.yml
 ```
 
-## Local setup
+---
+
+## Local Setup
 
 1. Clone the repository:
 
@@ -389,6 +359,8 @@ python -m http.server 8000
 
 3. Visit `http://localhost:8000` in the browser.
 
+---
+
 ## Deployment
 
 This project is deployed to GitHub Pages using a GitHub Actions workflow.
@@ -401,16 +373,119 @@ The deployment workflow is defined in:
 
 It automatically publishes the static site when changes are pushed to the `main` branch.
 
-Live site:
+The live demo and repository are linked in the **Live Links** table above.
 
-https://rohaan2802.github.io/TODO_Web_App/
+---
 
-## GitHub profile and repository
+## Verification
 
-- Profile: https://github.com/rohaan2802
-- Repository: https://github.com/rohaan2802/TODO_Web_App
+Check the JavaScript syntax from the repository root:
 
-## Future enhancements
+```bash
+node --check script.js
+```
+
+For a browser walkthrough, add a task, move it across the board, apply a filter, switch focus mode, and export a JSON backup. The 15 screenshots below document the main UI states. Browser data is local to the device and profile; this repository does not include a server-side account or sync service.
+
+---
+
+## Screenshots
+
+Below are **15 tightly cropped screenshots** - each shows only the UI for that heading (no full-page chrome, side margins, or empty background).
+
+### 1. Dashboard overview
+
+Full productivity workspace: top bar, metrics, insights, analytics, task composer, filters, board, and task list in one view.
+
+![Dashboard overview](docs/screenshots/01-dashboard-overview.png)
+
+### 2. Summary metrics
+
+Live counters for **Total**, **Completed**, and **Remaining** tasks so progress is visible at a glance.
+
+![Summary metrics](docs/screenshots/02-summary-metrics.png)
+
+### 3. Smart insights
+
+Auto-updated insight cards for focus score, high-priority load, due-today pressure, and weekly completions.
+
+![Smart insights](docs/screenshots/03-smart-insights.png)
+
+### 4. Productivity overview
+
+Goal completion progress bar plus category breakdown (work / personal / study) for workload balance.
+
+![Productivity overview](docs/screenshots/04-productivity-overview.png)
+
+### 5. Add task form
+
+Create tasks with a title, category, recurrence, one optional due date and time, and priority. The selected time also schedules an in-tab reminder.
+
+![Add task form](docs/screenshots/05-add-task-form.png)
+
+### 6. Quick shortcuts
+
+One-click pills for frequent workflows (deep work, follow-up, review, workout) without retyping.
+
+![Quick shortcuts](docs/screenshots/06-quick-shortcuts.png)
+
+### 7. Focus mode
+
+Focus mode hides clutter and keeps only today's active priorities visible.
+
+![Focus mode](docs/screenshots/07-focus-mode.png)
+
+### 8. Search and sort
+
+Keyword search plus sorting by newest, oldest, priority, or due soon.
+
+![Search and sort](docs/screenshots/08-search-sort.png)
+
+### 9. Filters (high priority)
+
+Global tabs for All / Active / Completed / High priority to slice the backlog instantly.
+
+![High priority filter](docs/screenshots/09-filters-high-priority.png)
+
+### 10. Progress board
+
+Kanban-style board with **Backlog -> In Progress -> Done**. **Backlog** = not started / queued. **In Progress** = currently being worked. **Done** = finished. Drag cards between columns to move work.
+
+![Progress board](docs/screenshots/10-progress-board.png)
+
+### 11. Task list details
+
+Rich task cards with priority badges, categories, due dates, recurrence labels, reminders, and nested subtasks.
+
+![Task list details](docs/screenshots/11-task-list-details.png)
+
+### 12. Recurring due-date roll-forward
+
+Only tasks marked **Daily / Weekly / Monthly** do this. Checking the box does **not** permanently complete them - the **due date extends** to the next cycle and the task stays active. **Once** tasks complete normally with no date change.
+
+![Recurring date extend](docs/screenshots/12-recurring-date-extend.png)
+
+### 13. Delete confirmation
+
+Delete asks for permission first with **OK / Cancel** so accidental removals are blocked.
+
+![Delete confirmation](docs/screenshots/13-delete-confirmation.png)
+
+### 14. Edit confirmation
+
+Edit also asks for confirmation before entering edit mode and again before saving changes.
+
+![Edit confirmation](docs/screenshots/14-edit-confirmation.png)
+
+### 15. Mobile responsive layout
+
+Phone-width layout keeps metrics and the labelled task composer readable without sideways scrolling; the board and task actions remain usable below.
+
+![Mobile responsive](docs/screenshots/15-mobile-responsive.png)
+
+---
+
+## Future Enhancements
 
 Potential next upgrades for a production-grade version include:
 
@@ -422,10 +497,14 @@ Potential next upgrades for a production-grade version include:
 - Native browser/device push reminders
 - Undo stack for delete/clear actions
 
+---
+
 ## Author
 
-Rohaan Arshad
+**Rohaan Arshad** · [GitHub profile](https://github.com/rohaan2802)
+
+---
 
 ## License
 
-This project is for educational and portfolio demonstration purposes.
+No open-source license file is included. The project is presented for educational and portfolio review; contact the author before reusing its code or assets.
