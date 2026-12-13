@@ -1,6 +1,7 @@
 :root {
   --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
   --page-base: #0f172a;
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cbd5e1' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   --card-bg: rgba(30, 41, 59, 0.75);
   --card-border: rgba(255, 255, 255, 0.1);
   --surface: #1e293b;
@@ -25,6 +26,7 @@
 [data-theme="light"] {
   --bg-gradient: linear-gradient(145deg, #6366f1 0%, #818cf8 30%, #a5b4fc 62%, #c7d2fe 100%);
   --page-base: #c7d2fe;
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23334155' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   --card-bg: #ffffff;
   --card-border: #1e1b4b;
   --surface: #e0e7ff;
@@ -203,7 +205,6 @@ button {
 [data-theme="light"] #todo-input,
 [data-theme="light"] #category-input,
 [data-theme="light"] #recurrence-input,
-[data-theme="light"] #due-date-input,
 [data-theme="light"] #reminder-input,
 [data-theme="light"] #priority-input,
 [data-theme="light"] #searchInput,
@@ -308,7 +309,8 @@ button {
   font-weight: 700;
 }
 
-[data-theme="light"] .due-date.overdue {
+[data-theme="light"] .due-date.overdue,
+[data-theme="light"] .reminder-badge.overdue {
   background: #fecaca;
   color: #7f1d1d;
   border-color: #991b1b;
@@ -403,7 +405,6 @@ button {
 [data-theme="light"] #todo-input:focus,
 [data-theme="light"] #category-input:focus,
 [data-theme="light"] #recurrence-input:focus,
-[data-theme="light"] #due-date-input:focus,
 [data-theme="light"] #reminder-input:focus,
 [data-theme="light"] #priority-input:focus,
 [data-theme="light"] #searchInput:focus,
@@ -804,28 +805,45 @@ h1 {
 }
 
 .todo-form {
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: stretch;
+  display: grid;
+  grid-template-areas:
+    "task task task add"
+    "category recurrence schedule priority";
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
   gap: 12px;
   margin-bottom: 18px;
   width: 100%;
-  max-width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-  padding-bottom: 4px;
+  min-width: 0;
 }
 
-.todo-form > * {
-  flex-shrink: 0;
+.todo-form .form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.todo-form .form-field label {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.task-field { grid-area: task; }
+.category-field { grid-area: category; }
+.recurrence-field { grid-area: recurrence; }
+.schedule-field { grid-area: schedule; }
+.priority-field { grid-area: priority; }
+
+.todo-form .form-field > input,
+.todo-form .form-field > select {
+  width: 100%;
+  min-width: 0;
 }
 
 #todo-input {
-  flex: 1 1 auto;
-  min-width: 220px;
-  width: auto;
   min-height: 52px;
   border: 1px solid var(--input-border);
   background: var(--input-bg);
@@ -838,12 +856,8 @@ h1 {
 
 #category-input,
 #recurrence-input,
-#due-date-input,
 #reminder-input,
 #priority-input {
-  flex: 0 0 auto;
-  min-width: 132px;
-  width: auto;
   border: 1px solid var(--input-border);
   background: var(--input-bg);
   border-radius: 14px;
@@ -855,22 +869,19 @@ h1 {
   min-height: 52px;
 }
 
-#due-date-input {
-  min-width: 148px;
-}
-
 #reminder-input {
-  min-width: 190px;
+  color-scheme: dark;
+  font-weight: 500;
 }
 
-#priority-input {
-  min-width: 120px;
-  width: 120px;
+[data-theme="light"] #reminder-input {
+  color-scheme: light;
 }
 
 .todo-form .primary-btn {
-  flex: 0 0 auto;
-  min-width: 96px;
+  grid-area: add;
+  width: 100%;
+  min-width: 0;
   min-height: 52px;
 }
 
@@ -1006,9 +1017,7 @@ h1 {
   margin-bottom: 16px;
 }
 
-.sort-select,
-#category-input,
-#due-date-input {
+.sort-select {
   border: 1px solid var(--input-border);
   background: var(--input-bg);
   border-radius: 12px;
@@ -1020,6 +1029,17 @@ h1 {
 
 .sort-select {
   min-width: 150px;
+}
+
+:is(#category-input, #recurrence-input, #priority-input, #sortInput),
+[data-theme="light"] :is(#category-input, #recurrence-input, #priority-input, #sortInput) {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: var(--select-chevron);
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 14px 14px;
+  padding-right: 38px;
 }
 
 .filter-group {
@@ -1441,7 +1461,8 @@ h1 {
   text-transform: none;
 }
 
-.due-date.overdue {
+.due-date.overdue,
+.reminder-badge.overdue {
   background: rgba(239, 68, 68, 0.12);
   color: var(--danger);
 }
@@ -1503,7 +1524,6 @@ h1 {
 
 #searchInput:focus,
 #category-input:focus,
-#due-date-input:focus,
 .sort-select:focus {
   border-color: var(--primary);
   box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
@@ -1589,28 +1609,6 @@ h1 {
     padding: 22px 18px;
   }
 
-  .todo-form {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 10px;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  #todo-input {
-    min-width: 200px;
-    flex: 1 0 200px;
-  }
-
-  #category-input,
-  #recurrence-input,
-  #due-date-input,
-  #reminder-input,
-  #priority-input,
-  .todo-form .primary-btn {
-    width: auto;
-  }
-
   .topbar,
   .toolbar {
     gap: 12px;
@@ -1645,27 +1643,13 @@ h1 {
   }
 
   .todo-form {
-    display: flex;
-    flex-wrap: nowrap;
+    grid-template-areas:
+      "task task"
+      "category recurrence"
+      "schedule schedule"
+      "priority add";
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    padding-bottom: 6px;
-  }
-
-  #todo-input {
-    min-width: 180px;
-    flex: 1 0 180px;
-  }
-
-  #priority-input,
-  #category-input,
-  #due-date-input,
-  #reminder-input,
-  #recurrence-input,
-  .todo-form .primary-btn {
-    width: auto;
-    min-height: 48px;
   }
 
   .filter-group {
@@ -1705,48 +1689,6 @@ h1 {
 
   .insight-grid {
     grid-template-columns: 1fr;
-  }
-
-  .todo-form {
-    display: flex;
-    flex-wrap: nowrap;
-    width: 100%;
-    max-width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    gap: 8px;
-    padding-bottom: 8px;
-    margin-left: -2px;
-    margin-right: -2px;
-  }
-
-  #todo-input {
-    min-width: 160px;
-    flex: 0 0 200px;
-  }
-
-  #category-input,
-  #recurrence-input,
-  #priority-input {
-    min-width: 118px;
-    flex: 0 0 118px;
-  }
-
-  #due-date-input {
-    min-width: 140px;
-    flex: 0 0 140px;
-  }
-
-  #reminder-input {
-    min-width: 170px;
-    flex: 0 0 170px;
-  }
-
-  .todo-form .primary-btn {
-    min-width: 84px;
-    flex: 0 0 84px;
-    width: auto;
   }
 
   .filter-group {

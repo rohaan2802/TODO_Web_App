@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=4" />
+    <link rel="stylesheet" href="style.css?v=6" />
   <link rel="icon" href="assets/favicon.svg?v=20261118" type="image/svg+xml">
   </head>
   <body>
@@ -101,38 +101,39 @@
         </section>
 
         <form id="todo-form" class="todo-form" autocomplete="off">
-          <label class="sr-only" for="todo-input">Add a new task</label>
-          <input
-            id="todo-input"
-            name="todo"
-            type="text"
-            maxlength="120"
-            placeholder="Add a task..."
-            aria-label="Add a task"
-          />
-          <label class="sr-only" for="category-input">Task category</label>
-          <select id="category-input" name="category" aria-label="Task category">
-            <option value="personal">Personal</option>
-            <option value="work">Work</option>
-            <option value="study">Study</option>
-          </select>
-          <label class="sr-only" for="recurrence-input">Task recurrence</label>
-          <select id="recurrence-input" name="recurrence" aria-label="Task recurrence">
-            <option value="none" selected>Once</option>
-            <option value="daily">Daily</option>
-            <option value="weekly">Weekly</option>
-            <option value="monthly">Monthly</option>
-          </select>
-          <label class="sr-only" for="due-date-input">Due date</label>
-          <input id="due-date-input" name="dueDate" type="date" aria-label="Due date" />
-          <label class="sr-only" for="reminder-input">Reminder</label>
-          <input id="reminder-input" name="reminder" type="datetime-local" aria-label="Reminder" />
-          <label class="sr-only" for="priority-input">Task priority</label>
-          <select id="priority-input" name="priority" aria-label="Task priority">
-            <option value="high">High</option>
-            <option value="medium" selected>Medium</option>
-            <option value="low">Low</option>
-          </select>
+          <div class="form-field task-field">
+            <label for="todo-input">Task</label>
+            <input id="todo-input" name="todo" type="text" maxlength="120" placeholder="Add a task..." />
+          </div>
+          <div class="form-field category-field">
+            <label for="category-input">Category</label>
+            <select id="category-input" name="category">
+              <option value="personal">Personal</option>
+              <option value="work">Work</option>
+              <option value="study">Study</option>
+            </select>
+          </div>
+          <div class="form-field recurrence-field">
+            <label for="recurrence-input">Repeat</label>
+            <select id="recurrence-input" name="recurrence">
+              <option value="none" selected>Once</option>
+              <option value="daily">Daily</option>
+              <option value="weekly">Weekly</option>
+              <option value="monthly">Monthly</option>
+            </select>
+          </div>
+          <div class="form-field schedule-field">
+            <label for="reminder-input">Due date &amp; time</label>
+            <input id="reminder-input" name="reminder" type="datetime-local" aria-description="Optional. This time is also used for the reminder while the tab is open." />
+          </div>
+          <div class="form-field priority-field">
+            <label for="priority-input">Priority</label>
+            <select id="priority-input" name="priority">
+              <option value="high">High</option>
+              <option value="medium" selected>Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
           <button type="submit" class="primary-btn">Add</button>
         </form>
 
@@ -249,6 +250,6 @@
     <button class="back-to-top" type="button" aria-label="Back to top" hidden>
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
     </button>
-    <script src="script.js?v=2"></script>
+    <script src="script.js?v=3"></script>
   </body>
 </html>

@@ -229,7 +229,6 @@ const todoForm = document.querySelector('#todo-form');
 const todoInput = document.querySelector('#todo-input');
 const categoryInput = document.querySelector('#category-input');
 const recurrenceInput = document.querySelector('#recurrence-input');
-const dueDateInput = document.querySelector('#due-date-input');
 const reminderInput = document.querySelector('#reminder-input');
 const priorityInput = document.querySelector('#priority-input');
 const todoList = document.querySelector('#todo-list');
@@ -342,6 +341,31 @@ const state = {
   currentUser: savedUser && savedUser !== 'Recruiter Demo' ? savedUser : 'My Workspace',
   syncStatus: savedSyncStatus && savedSyncStatus !== 'Synced locally' ? savedSyncStatus : 'Saved locally',
 };
+const reminderTimers = new Map();
+
+function refreshReminderTimers() {
+  for (const timer of reminderTimers.values()) clearTimeout(timer);
+  reminderTimers.clear();
+
+  for (const todo of state.todos) {
+    if (!todo.reminder || todo.completed || todo.status === 'done') continue;
+    const delay = new Date(todo.reminder).getTime() - Date.now();
+    if (!Number.isFinite(delay) || delay <= 0) continue;
+
+    const timer = setTimeout(() => {
+      reminderTimers.delete(todo.id);
+      if (delay > 2147483647) {
+        refreshReminderTimers();
+        return;
+      }
+      const current = state.todos.find((task) => task.id === todo.id);
+      if (current?.reminder === todo.reminder && !current.completed && current.status !== 'done') {
+        showToast(`Reminder: ${current.text}`, 'success');
+      }
+    }, Math.min(delay, 2147483647));
+    reminderTimers.set(todo.id, timer);
+  }
+}
 
 function setSyncStatus(message) {
   state.syncStatus = message;
@@ -421,6 +445,7 @@ function loadTodos() {
 
 function saveTodos() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state.todos));
+  refreshReminderTimers();
 }
 
 function updateCounter() {
@@ -607,10 +632,10 @@ function getTaskStatus(task) {
 
 function isOverdue(todo) {
   if (!todo.dueDate || todo.completed || todo.status === 'done') return false;
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const due = new Date(todo.dueDate.includes('T') ? todo.dueDate : `${todo.dueDate}T00:00:00`);
-  return due < today;
+  const scheduledTime = todo.reminder?.startsWith(todo.dueDate)
+    ? todo.reminder
+    : `${todo.dueDate}T23:59:59`;
+  return new Date(scheduledTime) < new Date();
 }
 
 function addRecurrence(dateString, recurrence) {
@@ -623,10 +648,18 @@ function addRecurrence(dateString, recurrence) {
   } else if (recurrence === 'weekly') {
     next.setDate(next.getDate() + 7);
   } else if (recurrence === 'monthly') {
+    const day = next.getDate();
+    next.setDate(1);
     next.setMonth(next.getMonth() + 1);
+    next.setDate(Math.min(day, new Date(next.getFullYear(), next.getMonth() + 1, 0).getDate()));
   }
 
-  return next.toISOString().slice(0, 10);
+  const localDate = [
+    next.getFullYear(),
+    String(next.getMonth() + 1).padStart(2, '0'),
+    String(next.getDate()).padStart(2, '0'),
+  ].join('-');
+  return dateString.includes('T') ? `${localDate}${dateString.slice(10)}` : localDate;
 }
 
 function renderBoard() {
@@ -764,7 +797,7 @@ function renderTodos() {
     categoryBadge.classList.add(`category-${category}`);
 
     dueDateBadge.textContent = formatDueDate(todo.dueDate);
-    if (!todo.dueDate) {
+    if (!todo.dueDate || todo.reminder?.startsWith(`${todo.dueDate}T`)) {
       dueDateBadge.style.display = 'none';
     } else if (isOverdue(todo)) {
       dueDateBadge.classList.add('overdue');
@@ -776,6 +809,7 @@ function renderTodos() {
 
     if (todo.reminder) {
       reminderBadge.textContent = formatReminder(todo.reminder);
+      if (isOverdue(todo)) reminderBadge.classList.add('overdue');
     } else {
       reminderBadge.style.display = 'none';
     }
@@ -945,12 +979,14 @@ function toggleTodo(id) {
 
     if (nextCompleted && todo.recurrence !== 'none') {
       const nextDue = addRecurrence(todo.dueDate || new Date().toISOString().slice(0, 10), todo.recurrence);
+      const nextReminder = todo.reminder ? addRecurrence(todo.reminder, todo.recurrence) : '';
       rolledForwardMessage = `Recurring (${todo.recurrence}): due date moved to ${formatDueDate(nextDue)}`;
       return {
         ...todo,
         completed: false,
         status: 'backlog',
         dueDate: nextDue,
+        reminder: nextReminder,
         createdAt: Date.now(),
       };
     }
@@ -1050,17 +1086,6 @@ function addTodo(text, priority, category, recurrence, dueDate, reminder) {
     renderTodos();
   }
 
-  if (reminder) {
-    const reminderTime = new Date(reminder).getTime();
-    if (!Number.isNaN(reminderTime)) {
-      const delay = reminderTime - Date.now();
-      if (delay > 0) {
-        setTimeout(() => {
-          showToast(`Reminder: ${trimmedText}`, 'success');
-        }, Math.min(delay, 2147483647));
-      }
-    }
-  }
 }
 
 async function clearCompleted() {
@@ -1369,18 +1394,18 @@ function syncDemoCloud() {
 
 todoForm.addEventListener('submit', (event) => {
   event.preventDefault();
+  const scheduledAt = reminderInput.value;
   addTodo(
     todoInput.value,
     priorityInput.value,
     categoryInput.value,
     recurrenceInput.value,
-    dueDateInput.value,
-    reminderInput.value
+    scheduledAt ? scheduledAt.slice(0, 10) : '',
+    scheduledAt
   );
   todoInput.value = '';
   categoryInput.value = 'personal';
   recurrenceInput.value = 'none';
-  dueDateInput.value = '';
   reminderInput.value = '';
   priorityInput.value = 'medium';
   todoInput.focus();
@@ -1488,6 +1513,7 @@ initTheme();
 initUser();
 setSyncStatus(state.syncStatus);
 renderTodos();
+refreshReminderTimers();
 
 (() => {
   const button = document.querySelector(".back-to-top");

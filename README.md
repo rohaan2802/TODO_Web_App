@@ -36,7 +36,7 @@ Goal completion progress bar plus category breakdown (work / personal / study) f
 
 ### 5. Add task form
 
-Create tasks with title, category, recurrence, due date, reminder, and priority in one composer.
+Create tasks with a title, category, recurrence, one optional due date and time, and priority. The selected time also schedules an in-tab reminder.
 
 ![Add task form](docs/screenshots/05-add-task-form.png)
 
@@ -96,7 +96,7 @@ Edit also asks for confirmation before entering edit mode and again before savin
 
 ### 15. Mobile responsive layout
 
-Phone-width layout keeps metrics, composer, board, and task actions usable on small screens.
+Phone-width layout keeps metrics and the labelled task composer readable without sideways scrolling; the board and task actions remain usable below.
 
 ![Mobile responsive](docs/screenshots/15-mobile-responsive.png)
 
@@ -154,8 +154,7 @@ Every task can carry:
 - **Title** (required)
 - **Category** (`personal`, `work`, `study`)
 - **Priority** (`high`, `medium`, `low`)
-- **Due date**
-- **Reminder** (`datetime-local`)
+- **Due date and time** (`datetime-local`, optional); also used for an in-tab reminder
 - **Recurrence** (`none`, `daily`, `weekly`, `monthly`)
 - **Board status** (`backlog`, `inProgress`, `done`)
 - **Subtasks** with independent completion state
@@ -294,7 +293,7 @@ Recurring work (standups, workouts, weekly follow-ups) should not disappear afte
 
 ### Reminders and toasts
 
-Reminders use the browser clock. When a reminder time is reached (while the tab is open), a toast surfaces the task title. Action toasts also confirm adds, edits, deletes, imports, exports, focus toggles, board moves, and recurring date roll-forwards.
+The single due date and time field sets both the task's due day and its reminder. Reminders use the browser clock: when the selected time arrives while the tab is open, a toast surfaces the task title. Recurring tasks move both the due day and reminder time to the next occurrence. Existing JSON/CSV data with separate due dates and reminders remains readable. Action toasts also confirm adds, edits, deletes, imports, exports, focus toggles, board moves, and recurring date roll-forwards.
 
 ### Workflow organization (summary)
 
