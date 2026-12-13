@@ -1,5 +1,6 @@
 :root {
   --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+  --page-base: #0f172a;
   --card-bg: rgba(30, 41, 59, 0.75);
   --card-border: rgba(255, 255, 255, 0.1);
   --surface: #1e293b;
@@ -23,6 +24,7 @@
 
 [data-theme="light"] {
   --bg-gradient: linear-gradient(145deg, #6366f1 0%, #818cf8 30%, #a5b4fc 62%, #c7d2fe 100%);
+  --page-base: #c7d2fe;
   --card-bg: #ffffff;
   --card-border: #1e1b4b;
   --surface: #e0e7ff;
@@ -58,6 +60,12 @@ body {
   color: var(--text);
   transition: background 0.3s ease, color 0.3s ease;
   overflow-x: hidden;
+}
+
+html {
+  /* The root remains painted when a mobile browser briefly overscrolls the page. */
+  background: var(--page-base);
+  overscroll-behavior-y: none;
 }
 
 body {
@@ -1676,6 +1684,12 @@ h1 {
 }
 
 @media (max-width: 560px) {
+  html,
+  body {
+    /* Fixed gradients can leave a blank strip during fast mobile scrolling. */
+    background-attachment: scroll;
+  }
+
   body {
     padding: 12px;
   }
