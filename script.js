@@ -230,6 +230,7 @@ const todoInput = document.querySelector('#todo-input');
 const categoryInput = document.querySelector('#category-input');
 const recurrenceInput = document.querySelector('#recurrence-input');
 const reminderInput = document.querySelector('#reminder-input');
+const scheduleControl = document.querySelector('.schedule-control');
 const priorityInput = document.querySelector('#priority-input');
 const todoList = document.querySelector('#todo-list');
 const taskCounter = document.querySelector('#taskCounter');
@@ -1407,9 +1408,19 @@ todoForm.addEventListener('submit', (event) => {
   categoryInput.value = 'personal';
   recurrenceInput.value = 'none';
   reminderInput.value = '';
+  syncSchedulePlaceholder();
   priorityInput.value = 'medium';
   todoInput.focus();
 });
+
+function syncSchedulePlaceholder() {
+  scheduleControl?.classList.toggle('is-empty', !reminderInput.value);
+}
+
+reminderInput.addEventListener('input', syncSchedulePlaceholder);
+reminderInput.addEventListener('change', syncSchedulePlaceholder);
+window.addEventListener('pageshow', syncSchedulePlaceholder);
+syncSchedulePlaceholder();
 
 clearCompletedBtn.addEventListener('click', clearCompleted);
 

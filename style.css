@@ -874,6 +874,49 @@ h1 {
   font-weight: 500;
 }
 
+.schedule-control {
+  position: relative;
+  min-width: 0;
+}
+
+.schedule-control #reminder-input {
+  width: 100%;
+  min-width: 0;
+}
+
+.schedule-control #reminder-input::-webkit-calendar-picker-indicator {
+  opacity: 0;
+}
+
+.schedule-placeholder {
+  position: absolute;
+  inset: 1px 36px 1px 1px;
+  display: none;
+  align-items: center;
+  padding-left: 12px;
+  border-radius: 13px 0 0 13px;
+  background: var(--input-bg);
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.schedule-control.is-empty:not(:focus-within) .schedule-placeholder {
+  display: flex;
+}
+
+.schedule-calendar-icon {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  width: 19px;
+  height: 19px;
+  transform: translateY(-50%);
+  color: var(--text);
+  pointer-events: none;
+}
+
 [data-theme="light"] #reminder-input {
   color-scheme: light;
 }
