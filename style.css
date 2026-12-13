@@ -65,7 +65,6 @@ body {
 html {
   /* The root remains painted when a mobile browser briefly overscrolls the page. */
   background: var(--page-base);
-  overscroll-behavior-y: none;
 }
 
 body {
